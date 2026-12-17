@@ -1,0 +1,71 @@
+JK JOB ALERTS — VERSION 3
+========================
+
+WHAT'S INCLUDED
+- index.html: public job-alert website
+- admin.html: private sign-in and notification dashboard
+- app.js / admin.js: website and dashboard functions
+- styles.css: responsive design
+- config.js: Supabase project connection settings
+- supabase_setup.sql: database tables and secure access policies
+
+IMPORTANT
+This ZIP is the website source code. It is not live until you complete the setup below.
+You need a GitHub account and a Supabase account. Both have free tiers.
+Never put a Supabase service_role/secret key in this website. Use only the anon/public key.
+
+STEP 1 — CREATE THE SUPABASE PROJECT
+1. Sign in to https://supabase.com and create a new project.
+2. Choose a project name and database password. Save the password privately.
+3. Open SQL Editor > New query.
+4. Open supabase_setup.sql from this ZIP, copy all its contents and run it.
+5. Go to Project Settings > API (or API Keys).
+6. Copy the Project URL and anon/public key.
+
+STEP 2 — CONNECT THE WEBSITE
+1. Open config.js in a text editor.
+2. Replace YOUR_SUPABASE_PROJECT_URL with your Project URL.
+3. Replace YOUR_SUPABASE_ANON_PUBLIC_KEY with your anon/public key.
+4. Save config.js. Do not use a service_role or secret key.
+
+STEP 3 — CREATE YOUR ADMIN LOGIN
+1. In Supabase, open Authentication > Users.
+2. Add a user with your own email and a strong password.
+3. Copy the new user's UUID/ID.
+4. Open SQL Editor and run this statement, replacing the example UUID:
+   insert into public.admins (user_id) values ('PASTE-AUTH-USER-UUID-HERE');
+5. Keep your admin email/password private. Do not enable public sign-ups.
+
+STEP 4 — TEST LOCALLY
+1. Open index.html in your browser to view the public website.
+2. Open admin.html and sign in with the admin email/password.
+3. Add a test notification and publish it.
+4. Check that it appears on index.html.
+If browser restrictions prevent local testing, deploy to GitHub Pages and test there.
+
+STEP 5 — PUBLISH USING GITHUB PAGES
+1. Sign in to https://github.com.
+2. Create a new public repository named jk-job-alerts.
+3. Extract this ZIP on your computer.
+4. Upload all files inside the extracted folder to the repository root.
+   Make sure index.html is at the top level, not inside another folder.
+5. In the repository, open Settings > Pages.
+6. Under Build and deployment, select Deploy from a branch.
+7. Select branch main and folder /(root), then Save.
+8. Wait for GitHub Pages to publish. Your site address will look like:
+   https://YOUR-GITHUB-USERNAME.github.io/jk-job-alerts/
+
+HOW TO ADD A JOB
+1. Open your website URL followed by /admin.html
+2. Sign in.
+3. Fill in the title, department, category, last date, official link and details.
+4. Choose Published to show it publicly, or Draft to keep it hidden.
+5. Save. You can edit or delete entries from the dashboard.
+
+SECURITY / IMPORTANT NOTES
+- Public visitors can read only published jobs.
+- Only the user UUID manually added to public.admins can create, edit or delete jobs.
+- Do not share your Supabase admin password or service_role key.
+- Always verify job details and dates against the official recruitment notice.
+- This is an independent information website, not an official government portal.
+- Free service limits and platform terms can change. A custom domain is optional.

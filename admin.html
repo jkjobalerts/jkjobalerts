@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Dashboard | JK Job Alerts</title><link rel="stylesheet" href="styles.css"></head>
+<body class="admin-body">
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">JK</span><span>JOB <b>ALERTS</b><small>Administration</small></span></a><a href="index.html" class="back-link">← View website</a></header>
+<main class="admin-main">
+  <section id="login-panel" class="panel login-panel"><span class="eyebrow">RESTRICTED ACCESS</span><h1>Admin login</h1><p class="muted">Sign in using the admin account created in your Supabase project.</p>
+    <form id="login-form"><label>Email<input id="email" type="email" required autocomplete="username"></label><label>Password<input id="password" type="password" required autocomplete="current-password"></label><button class="primary-button" type="submit">Sign in</button><p id="login-message" class="message"></p></form>
+  </section>
+  <section id="dashboard" hidden>
+    <div class="section-heading"><div><span class="eyebrow">CONTROL PANEL</span><h1>Manage notifications</h1></div><button id="logout" class="secondary-button">Sign out</button></div>
+    <div class="panel"><h2 id="form-title">Add a notification</h2>
+      <form id="job-form" class="job-form">
+        <input type="hidden" id="job-id">
+        <label>Job / notification title *<input id="title" required maxlength="180" placeholder="e.g. JKSSB Recruitment 2026"></label>
+        <div class="form-row"><label>Department / organisation<input id="department" maxlength="160"></label><label>Category<select id="job-category"><option>J&K Government</option><option>Central Government</option><option>Banking</option><option>Defence</option><option>Private Jobs</option><option>Results</option><option>Admit Cards</option><option>Other</option></select></label></div>
+        <div class="form-row"><label>Last date<input id="last-date" type="date"></label><label>Official notification / apply link<input id="official-link" type="url" placeholder="https://…"></label></div>
+        <label>Short details<textarea id="details" rows="4" placeholder="Vacancies, eligibility, important dates…"></textarea></label>
+        <div class="form-row"><label>Status<select id="status"><option value="published">Published</option><option value="draft">Draft</option></select></label><label>Featured<select id="featured"><option value="false">No</option><option value="true">Yes</option></select></label></div>
+        <div class="button-row"><button class="primary-button" type="submit">Save notification</button><button id="cancel-edit" class="secondary-button" type="button" hidden>Cancel edit</button></div><p id="form-message" class="message"></p>
+      </form>
+    </div>
+    <div class="panel"><div class="section-heading"><h2>Existing notifications</h2><button id="refresh" class="secondary-button">Refresh</button></div><div id="admin-jobs" class="admin-jobs">Loading…</div></div>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="admin.js"></script>
+</body></html>
